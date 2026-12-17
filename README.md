@@ -27,7 +27,7 @@ https://github.com/YTW686/dsh-codex-mcp-bridge
 
 Windows · Node.js 24+（含 npm）· Codex Desktop · DSH Desktop
 
-首次添加插件前，请先启动过两个客户端，等任务结束后从托盘退出 DSH。已验证 DSH 0.3.0-rc.1 和 0.3.0-rc.2。
+首次添加插件前，请先启动过两个客户端，等任务结束后从托盘退出 DSH。已验证 DSH 0.3.0-rc.1、0.3.0-rc.2 和 0.3.0-rc.3。
 
 <details>
 <summary>给 AI Agent 的详细安装指南</summary>
@@ -48,7 +48,7 @@ Windows · Node.js 24+（含 npm）· Codex Desktop · DSH Desktop
 
 ### 3. 安装两端组件
 
-首次添加 DSH 插件需要完全退出 DSH。若有任务运行，等任务结束。已有同版本插件时安装器会复用它。从本地 1.1.2 升级前请完全退出 DSH 并保留旧安装目录，以便回退。其他来源或版本请先核对兼容性。
+首次添加 DSH 插件需要完全退出 DSH。若有任务运行，等任务结束。已有同版本插件时安装器会复用它。从本地 1.1.2 或 1.1.3 升级前请完全退出 DSH 并保留旧安装目录，以便回退。其他来源或版本请先核对兼容性。
 
 在解压目录用 Windows PowerShell 执行以下命令，按退出码检查结果。
 
@@ -111,4 +111,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 </details>
 
 非官方社区插件 · [MIT 许可证](LICENSE) · [下载最新完整包](https://github.com/YTW686/dsh-codex-mcp-bridge/releases/latest)
-从 1.1.2 升级后，在 DSH 0.3.0-rc.2 回退时会保留兼容插件，仅恢复 Codex 配置和 Skill。
+当旧版插件与当前 DSH 不兼容时（如 rc.3 回退到 1.1.3），回退操作会保留兼容插件，仅恢复 Codex 配置和 Skill。
+
+### v1.1.4 等待优化
+
+更新后请在新的 Codex 对话中确认 wait_task 支持 attention_only。普通任务合并日常进度，遇到工具报错、待审批、阻塞、结束或历史截断时提前返回。关键操作仍按事件核对。旧调用方式继续可用。桥接无法识别所有逻辑错误，请保留阶段验收。
