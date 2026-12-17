@@ -17,6 +17,18 @@ https://github.com/YTW686/dsh-codex-mcp-bridge
 - 在 DSH 桌面端查看进度、回答问题和处理审批
 - 多会话并行执行，支持续派、取消和结果回传
 
+## 📢 最新更新
+
+### v1.1.4 · 2026-12-17
+
+- **适配 DSH 0.3.0-rc.3**，继续支持 rc.1 和 rc.2。
+- **减少重复进度消息**。普通任务合并汇报，节省发送进度所用的 Token。关键操作仍逐步检查。
+- **出错时提前通知**。遇到工具报错、任务阻塞或等待审批，桥接会提前结束等待，让 Codex 及时判断下一步。
+
+**从 v1.1.2 或 v1.1.3 升级**时，请保留旧目录，等任务结束后从托盘退出 DSH。解压完整包，运行 `Install.cmd` 同步插件、MCP 和 Skill，再重启 DSH 和 Codex。原有令牌会保留。
+
+[下载 Windows 完整包](https://github.com/YTW686/dsh-codex-mcp-bridge/releases/download/v1.1.4/DSH-Bridge-Windows-1.1.4.zip) · [查看完整更新日志](https://github.com/YTW686/dsh-codex-mcp-bridge/releases)
+
 ## 💡 使用示例
 
 ```text
@@ -87,6 +99,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 回退前完全退出 DSH。若该次安装新增了插件，回退时会移除它。令牌、任务历史和安装副本会保留。若配置或 Skill 后来被修改，回退会停止，请对照 `DSH_HOME/codex-bridge/backups` 下的备份手动合并。
 
+当旧版插件与当前 DSH 不兼容时（如 rc.3 回退到 1.1.3），回退操作会保留兼容插件，仅恢复 Codex 配置和 Skill。
+
 </details>
 
 <details>
@@ -111,8 +125,3 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 </details>
 
 非官方社区插件 · [MIT 许可证](LICENSE) · [下载最新完整包](https://github.com/YTW686/dsh-codex-mcp-bridge/releases/latest)
-当旧版插件与当前 DSH 不兼容时（如 rc.3 回退到 1.1.3），回退操作会保留兼容插件，仅恢复 Codex 配置和 Skill。
-
-### v1.1.4 等待优化
-
-更新后请在新的 Codex 对话中确认 wait_task 支持 attention_only。普通任务合并日常进度，遇到工具报错、待审批、阻塞、结束或历史截断时提前返回。关键操作仍按事件核对。旧调用方式继续可用。桥接无法识别所有逻辑错误，请保留阶段验收。
