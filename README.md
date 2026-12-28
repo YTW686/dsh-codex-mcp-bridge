@@ -23,15 +23,17 @@ https://github.com/YTW686/dsh-codex-mcp-bridge
 
 ## 📢 最新更新
 
-### v1.1.7 · 2026-12-24
+### v1.1.8 · DSH 0.4.x 系列兼容 · 2026-12-28
 
-- **适配 DSH 0.4.0-alpha.1**，修复升级后旧插件无法加载、Codex 连接失败的问题。继续支持 0.3.0-rc.1 至 rc.5。
-- **支持从 v1.1.6 直接升级**，复用原有令牌，保留上一版的进度合并和异常提醒功能。
-- **启用双向箭头 Logo**。绿色箭头代表任务派发，蓝紫色箭头代表结果回传。
+**升级到 v1.1.8 后，DSH 在 0.4.x 系列内更新时，通常无需重装桥接插件。** 先运行 `Check.cmd`，再让 Codex 派发一次只读任务。连接和结果回传都正常，就可以继续使用。
+
+- **按系列加载**　兼容范围为 `>=0.4.0-alpha.1 <0.5.0-0`，覆盖该范围内的预发布版和正式版。0.5.0 及其预发布版需要重新评估。
+- **实测范围**　本版已在 DSH `0.4.0-rc.1` 完成双轮任务验证。后续 0.4.x 若改变接口，仍可能需要更新插件。
+- **从 v1.1.7 升级**　安装、自检和回退统一读取插件清单中的版本范围，保留已有令牌。
 
 **升级方法**　保留旧目录，等任务结束后从托盘退出 DSH。解压完整包，运行 `Install.cmd`，再重启 DSH 和 Codex，运行 `Check.cmd` 检查连接。
 
-[下载 Windows 完整包](https://github.com/YTW686/dsh-codex-mcp-bridge/releases/download/v1.1.7/DSH-Bridge-Windows-1.1.7.zip) · [查看完整更新日志](https://github.com/YTW686/dsh-codex-mcp-bridge/releases)
+[下载 Windows 完整包](https://github.com/YTW686/dsh-codex-mcp-bridge/releases/download/v1.1.8/DSH-Bridge-Windows-1.1.8.zip) · [查看完整更新日志](https://github.com/YTW686/dsh-codex-mcp-bridge/releases)
 
 ## 💡 使用示例
 
@@ -43,7 +45,7 @@ https://github.com/YTW686/dsh-codex-mcp-bridge
 
 Windows · Node.js 24+（含 npm）· Codex Desktop · DSH Desktop
 
-首次添加插件前，请先启动过两个客户端，等任务结束后从托盘退出 DSH。已验证 DSH 0.3.0-rc.1、0.3.0-rc.2、0.3.0-rc.3、0.3.0-rc.4、0.3.0-rc.5 和 0.4.0-alpha.1。
+首次添加插件前，请先启动过两个客户端，等任务结束后从托盘退出 DSH。已验证 DSH 0.3.0-rc.1、0.3.0-rc.2、0.3.0-rc.3、0.3.0-rc.4、0.3.0-rc.5、0.4.0-alpha.1 和 0.4.0-rc.1。
 
 <details>
 <summary>给 AI Agent 的详细安装指南</summary>
@@ -64,7 +66,7 @@ Windows · Node.js 24+（含 npm）· Codex Desktop · DSH Desktop
 
 ### 3. 安装两端组件
 
-首次添加 DSH 插件需要完全退出 DSH。若有任务运行，等任务结束。已有同版本插件时安装器会复用它。从本地 1.1.2、1.1.3、1.1.4、1.1.5 或 1.1.6 升级前请完全退出 DSH 并保留旧安装目录，以便回退。其他来源或版本请先核对兼容性。
+首次添加 DSH 插件需要完全退出 DSH。若有任务运行，等任务结束。已有同版本插件时安装器会复用它。从本地 1.1.2、1.1.3、1.1.4、1.1.5、1.1.6 或 1.1.7 升级前请完全退出 DSH 并保留旧安装目录，以便回退。其他来源或版本请先核对兼容性。
 
 在解压目录用 Windows PowerShell 执行以下命令，按退出码检查结果。
 
@@ -103,7 +105,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 回退前完全退出 DSH。若该次安装新增了插件，回退时会移除它。令牌、任务历史和安装副本会保留。若配置或 Skill 后来被修改，回退会停止，请对照 `DSH_HOME/codex-bridge/backups` 下的备份手动合并。
 
-当旧版插件与当前 DSH 不兼容时（如 0.4.0-alpha.1 回退到 1.1.6），回退操作会保留兼容插件，仅恢复 Codex 配置和 Skill。
+当旧版插件与当前 DSH 不兼容时（如 0.4.0-rc.1 回退到 1.1.7），回退操作会保留兼容插件，仅恢复 Codex 配置和 Skill。
 
 </details>
 
